@@ -1,0 +1,4 @@
+    Checking day_01 v0.1.0 (/workspaces/advent-of-code/2026/day_01)
+error: could not compile `day_01` (bin "part_1") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `day_01` (bin "part_1" test) due to 2 previous errors

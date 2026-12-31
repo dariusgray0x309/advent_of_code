@@ -4,7 +4,7 @@ fn main() -> anyhow::Result<()> {
     let current_dir = std::env::current_dir()?;
 
     let path = format!(
-        "{}/src/part_2_examples/one_square_examples/example_1.txt",
+        "{}/src/part_2_examples/five_square_examples/example_1.txt",
         current_dir.display()
     );
 
@@ -116,7 +116,7 @@ fn count_squares(grid: &[Vec<char>]) -> usize {
                 continue;
             }
 
-            if (fourth.1 as usize) >= max_cols || (fourth.1 as usize) >= max_cols {
+            if (third.1 as usize) >= max_cols || (fourth.1 as usize) >= max_cols {
                 continue;
             }
 

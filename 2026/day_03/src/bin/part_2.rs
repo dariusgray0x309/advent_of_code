@@ -92,8 +92,6 @@ fn count_squares(grid: &[Vec<char>]) -> usize {
             }
 
             // a 90 deg z-axis rotation would take (x,y) and output (-y, x),
-            // but since the columns are "x" and the rows are "y",
-            // the output is just (delta.0, -delta.1) instead of (-delta.1, delta.0)
             let rotated_by_90 = (-delta.1, delta.0);
 
             println!("rotated_by_90 = ({}, {})", rotated_by_90.0, rotated_by_90.1);

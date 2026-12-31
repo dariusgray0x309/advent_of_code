@@ -1,9 +1,14 @@
 use std::fs;
 
 fn main() -> anyhow::Result<()> {
-    let content = fs::read_to_string(
-        "/workspaces/advent-of-code/2026/day_03/src/puzzle_input/example_1.txt",
-    )?;
+    let current_dir = std::env::current_dir()?;
+
+    let path = format!(
+        "{}/src/part_1_examples/puzzle_input/example_1.txt",
+        current_dir.display()
+    );
+
+    let content = fs::read_to_string(path)?;
 
     let grid: Vec<Vec<char>> = obtain_grid(&content);
 

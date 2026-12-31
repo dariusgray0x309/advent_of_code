@@ -3,10 +3,7 @@ use std::fs;
 fn main() -> anyhow::Result<()> {
     let current_dir = std::env::current_dir()?;
 
-    let path = format!(
-        "{}/src/part_1_examples/puzzle_input/example_1.txt",
-        current_dir.display()
-    );
+    let path = format!("{}/src/puzzle_input/example_1.txt", current_dir.display());
 
     let content = fs::read_to_string(path)?;
 

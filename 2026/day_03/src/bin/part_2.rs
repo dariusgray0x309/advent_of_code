@@ -77,8 +77,8 @@ fn count_squares(grid: &[Vec<char>]) -> usize {
 
     let mut num_squares: usize = 0;
 
-    for (first) in coordinates.iter() {
-        for (second) in coordinates.iter() {
+    for first in coordinates.iter() {
+        for second in coordinates.iter() {
             let delta = subtract_2d_vectors(first, second);
 
             // a 90 deg z-axis rotation would take (x,y) and output (-y, x),

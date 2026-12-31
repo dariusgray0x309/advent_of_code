@@ -4,7 +4,7 @@ fn main() -> anyhow::Result<()> {
     let current_dir = std::env::current_dir()?;
 
     let path = format!(
-        "{}/src/part_2_examples/puzzle_input/example_1.txt",
+        "{}/src/part_2_examples/one_square_examples/example_1.txt",
         current_dir.display()
     );
 
@@ -79,16 +79,32 @@ fn count_squares(grid: &[Vec<char>]) -> usize {
 
     for first in coordinates.iter() {
         for second in coordinates.iter() {
+            println!("\nfirst = ({}, {})", first.0, first.1);
+
+            println!("second = ({}, {})", second.0, second.1);
+
             let delta = subtract_2d_vectors(first, second);
+
+            println!("delta = ({}, {})", delta.0, delta.1);
+
+            if delta.0 < 0 || delta.1 <= 0 {
+                continue;
+            }
 
             // a 90 deg z-axis rotation would take (x,y) and output (-y, x),
             // but since the columns are "x" and the rows are "y",
             // the output is just (delta.0, -delta.1) instead of (-delta.1, delta.0)
-            let rotated_by_90 = (delta.0, -delta.1);
+            let rotated_by_90 = (-delta.1, delta.0);
 
-            let third = add_2d_vectors(first, &rotated_by_90);
+            println!("rotated_by_90 = ({}, {})", rotated_by_90.0, rotated_by_90.1);
 
-            let fourth = add_2d_vectors(second, &rotated_by_90);
+            let third = add_2d_vectors(second, &rotated_by_90);
+
+            println!("third = ({}, {})", third.0, third.1);
+
+            let fourth = add_2d_vectors(first, &rotated_by_90);
+
+            println!("fourth = ({}, {})", fourth.0, fourth.1);
 
             if third.0 < 0 || third.1 < 0 {
                 continue;
@@ -98,11 +114,11 @@ fn count_squares(grid: &[Vec<char>]) -> usize {
                 continue;
             }
 
-            if (third.0 as usize) < max_rows || (fourth.0 as usize) < max_rows {
+            if (third.0 as usize) >= max_rows || (fourth.0 as usize) >= max_rows {
                 continue;
             }
 
-            if (fourth.1 as usize) < max_cols || (fourth.1 as usize) < max_cols {
+            if (fourth.1 as usize) >= max_cols || (fourth.1 as usize) >= max_cols {
                 continue;
             }
 

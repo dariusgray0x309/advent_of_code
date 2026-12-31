@@ -79,13 +79,13 @@ fn count_squares(grid: &[Vec<char>]) -> usize {
 
     for first in coordinates.iter() {
         for second in coordinates.iter() {
-            println!("\nfirst = ({}, {})", first.0, first.1);
+            // println!("\nfirst = ({}, {})", first.0, first.1);
 
-            println!("second = ({}, {})", second.0, second.1);
+            // println!("second = ({}, {})", second.0, second.1);
 
             let delta = subtract_2d_vectors(first, second);
 
-            println!("delta = ({}, {})", delta.0, delta.1);
+            // println!("delta = ({}, {})", delta.0, delta.1);
 
             if delta.0 < 0 || delta.1 <= 0 {
                 continue;
@@ -94,15 +94,15 @@ fn count_squares(grid: &[Vec<char>]) -> usize {
             // a 90 deg z-axis rotation would take (x,y) and output (-y, x),
             let rotated_by_90 = (-delta.1, delta.0);
 
-            println!("rotated_by_90 = ({}, {})", rotated_by_90.0, rotated_by_90.1);
+            // println!("rotated_by_90 = ({}, {})", rotated_by_90.0, rotated_by_90.1);
 
             let third = add_2d_vectors(second, &rotated_by_90);
 
-            println!("third = ({}, {})", third.0, third.1);
+            // println!("third = ({}, {})", third.0, third.1);
 
             let fourth = add_2d_vectors(first, &rotated_by_90);
 
-            println!("fourth = ({}, {})", fourth.0, fourth.1);
+            // println!("fourth = ({}, {})", fourth.0, fourth.1);
 
             if third.0 < 0 || third.1 < 0 {
                 continue;

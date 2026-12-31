@@ -4,7 +4,7 @@ fn main() -> anyhow::Result<()> {
     let current_dir = std::env::current_dir()?;
 
     let path = format!(
-        "{}/src/part_2_examples/five_square_examples/example_1.txt",
+        "{}/src/puzzle_input/example_1.txt",
         current_dir.display()
     );
 
